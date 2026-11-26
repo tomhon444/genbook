@@ -8,6 +8,17 @@ const actor = { staffId: 'TEST-001', departmentId: 'D1' };
 const sha = 'a'.repeat(64);
 const record = { sourceSha256: sha, sourceId: '1', number: 'TEST/0001', numberYear: 2569, subject: 'Synthetic', documentDate: '2026-11-18', confidential: false, published: true, cancelled: false, ownerId: 'TEST-001', ownerDepartmentId: 'D1', pdfPending: true };
 
+test('search accepts current issuance results and validates each document source', async () => {
+  const document = { kind: 'issuance', snapshot: '', id: '1', number: 'TEST/0001', numberYear: 2569, type: 'TEST', subject: 'Synthetic', documentDate: '2026-11-18', ownerId: actor.staffId };
+  let row = { ...document, password: 'never-forward' };
+  const client = createBookClient({ ...settings, fetchImpl: async () => Response.json({ documents: [row], total: 1, page: 1, pageSize: 20, hasMore: false, types: ['TEST'], years: [2569] }) });
+  assert.deepEqual((await client('search', actor)).documents, [document]);
+  for (const invalid of [{ kind: 'unknown' }, { snapshot: sha }, { id: '../1' }, { kind: 'legacy', snapshot: '' }]) {
+    row = { ...document, ...invalid };
+    await assert.rejects(client('search', actor), error => error.status === 503);
+  }
+});
+
 test('search accepts selected page sizes and rejects oversized or mismatched service pages', async () => {
   let body;
   const client = createBookClient({ ...settings, fetchImpl: async () => Response.json(body) });

@@ -6,6 +6,8 @@ Next.js App Router + TypeScript + CoreUI สำหรับบุคลากร
 
 ## ทดลองระบบ local ในเครื่อง
 
+สำหรับบัญชีบุคลากรจริง ใช้ `npm.cmd run dev` ในโปรเจกต์นี้เพียงหน้าต่างเดียว เพื่อเปิดฐานข้อมูล เว็บ และบริการยืนยันตัวตนพร้อมกัน โดยตรวจว่า CENTRAL พร้อมก่อนเปิดเว็บ ไม่ต้องเปิด service แยกอีก คำสั่ง `dev:stack` ยังใช้ได้เหมือนกัน ดู [วิธีเปิดระบบด้วยคำสั่งเดียวและแก้ปัญหา 503](docs/specs/local-stack.md)
+
 เชื่อมการยืนยันตัวตนผ่าน Core CENTRAL ของ `ronaldo-service` ได้แล้ว ดู [การตั้งค่าและวิธีทดลองสองโปรเจกต์](docs/specs/ronaldo-auth.md) ใช้ `npm.cmd run dev:ronaldo:demo` เพื่อทดลองด้วยบัญชีจำลอง หรือ `npm.cmd run dev:ronaldo` เพื่อเรียก service ที่ตั้งค่าไว้
 
 ```powershell
@@ -55,4 +57,4 @@ T12 มี `npm.cmd run migration:check -- <snapshot.sql.gz>` สำหรับ
 
 เติมชื่อในตารางตรวจรับด้วย `npm.cmd run migration:review:names -- <ac2-packet-directory> <ronaldo-service-root>` โดยดึงชื่อหน่วยงานผ่าน TLS แบบอ่านอย่างเดียว หรือใช้ `<ac2-packet-directory> --offline` เพื่อเติมเฉพาะข้อความจาก snapshot ทุกครั้งสร้างชุดใหม่และคงสิทธิ์เดิมไว้ ผล 24 พฤศจิกายนเติมชื่อชุดเลข 153/154 และชื่อประเภท 4/4 แยกข้อยกเว้น/ชื่อหน่วยงานที่ยังติด TLS ไว้ใน [ผลเติมชื่อระบบเก่า](docs/specs/t12-reference-names.md)
 
-`npm.cmd run dev` ปกติไม่เปิดบัญชีจำลอง; production ปฏิเสธ local adapter config และยังไม่เปิดให้เข้าสู่ระบบจนกว่าจะผ่าน [T13](docs/tickets/13-faculty-identity-release-gate.md)
+`npm.cmd run dev` เปิดระบบครบสำหรับบัญชีจริง; `npm.cmd run dev:web` เปิดเฉพาะ Next.js สำหรับงานที่ดูแล backend แยกเอง และไม่เปิดฐานข้อมูลหรือบริการยืนยันตัวตนให้ production ปฏิเสธ local adapter config และยังไม่เปิดให้เข้าสู่ระบบจนกว่าจะผ่าน [T13](docs/tickets/13-faculty-identity-release-gate.md)

@@ -44,5 +44,6 @@ next-env.d.ts
 # Isolated legacy test runtime, synthetic credentials and database files
 /.local/
 /db/
+/assets/db/
 /test-results/
 /playwright-report/
