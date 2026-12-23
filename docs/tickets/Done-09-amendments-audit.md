@@ -46,6 +46,6 @@ https://github.com/tomhon444/genbook/issues/1
 - ผลตรวจ: T09 browser/HTTP 13/13; E2E ทั้งระบบ 65/65; MySQL issuance rules 12/12; production isolation 3/3; lint/typecheck/build ผ่าน
 - ตรวจภาพมือถือ `.local/t09-amendment-mobile.png` และแก้ React sibling key ซ้ำระหว่าง editor/PDF แล้ว รัน T09 อีกครั้งผ่าน 13/13 พร้อม assertion ว่า browser console/pageerror ว่าง
 - QA อิสระผ่านหลังเพิ่ม guard วันออกเลขที่ไม่ใช่ string และ regression malformed object ไม่เหลือ finding ด้านสิทธิ์ audit locking หรือ version
-- ผลตรวจ/หลักฐาน: [คู่มือ T09](../specs/local-document-amendments.md), `tests/amendments.spec.mjs`, `.local/t09-e2e-server.log`
+- ผลตรวจ/หลักฐาน: [คู่มือ T09](../archive/document-history.md#local-document-amendments), `tests/amendments.spec.mjs`, `.local/t09-e2e-server.log`
 - อุปสรรคปัจจุบัน: ไม่มี blocker รุ่น local ประวัติ normalized legacy ยังอ่านอย่างเดียว การเปิดใช้ข้อมูล/บัญชีจริงยังต้องผ่าน T12/T13 ไม่มี migration หรือ production write ในงานนี้
 - GitHub #10 ยัง OPEN; บันทึกผลใน workspace เท่านั้น ไม่ได้อัปเดตภายนอก

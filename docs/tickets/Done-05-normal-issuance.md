@@ -39,7 +39,7 @@ https://github.com/tomhon444/genbook/issues/1
 
 ## บันทึกความคืบหน้า
 
-- 12 พฤศจิกายน 2026: พัฒนารุ่น local ครบเส้นทางและ QA อิสระผ่าน 7/7 ดู [คู่มือ/ขอบเขต](../specs/local-normal-issuance.md) ใช้ MySQL 8 แยกใหม่ ไม่อ่าน/เขียนฐานเก่าหรือ production
+- 12 พฤศจิกายน 2026: พัฒนารุ่น local ครบเส้นทางและ QA อิสระผ่าน 7/7 ดู [คู่มือ/ขอบเขต](../archive/issuance-history.md#local-normal-issuance) ใช้ MySQL 8 แยกใหม่ ไม่อ่าน/เขียนฐานเก่าหรือ production
 - หลักฐาน: lint/typecheck/build ผ่าน; auth provider 9/9; กติกา MySQL 7/7; HTTP/browser T05 9/9 และ regression โหลดรายการล้มเหลว 1/1; T04 regression 6/6; production isolation 3/3 รวม endpoint ออกเลข
 - พิสูจน์คำขอพร้อมกัน 16 รายการไม่ซ้ำ; ส่งรหัสเดิมพร้อมกัน 8 ครั้งได้เพียงรายการเดียว; trigger audit ล้มเหลว rollback ทั้งหนังสือ/counter/audit และ retry เริ่ม 0001; ทดสอบค้างไฟล์ข้ามชุด/ไม่ใช่รายการล่าสุด, เวลาหลังรอล็อก, ปีใหม่, 9999→10000, ปลายทางภายใน, owner-only และตอบกลับหายแล้ว reload/retry
 - ระหว่างทดสอบแก้ deadlock จาก shared-lock upgrade เป็น exclusive upsert ตั้งแต่ต้น; แก้ hydration และกรณีบันทึกสำเร็จแต่โหลดรายการไม่สำเร็จ ทดสอบซ้ำผ่านทั้งหมด ไม่มี Critical/High/Medium ค้างจาก QA

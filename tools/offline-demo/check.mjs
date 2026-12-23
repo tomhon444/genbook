@@ -1,0 +1,44 @@
+// NODE_PATH may point to a scratch installation of playwright-core.
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+const { chromium } = createRequire(import.meta.url)('playwright-core');
+const file = process.argv[2];
+assert.ok(existsSync(file), 'Offline HTML is missing');
+const browser = await chromium.launch({channel: 'chrome'});
+try {
+  const page = await browser.newPage({ offline: true, viewport: {width:1366,height:768} });
+  page.setDefaultTimeout(4000);
+  const failures = [];
+  page.on('pageerror', error => failures.push(error.message));
+  page.on('console', msg => { if (msg.type() === 'error') failures.push(msg.text().slice(0,200)); });
+  page.on('request', req => { if (!/^(data|file|blob):/.test(req.url())) failures.push(req.url()); });
+  const click = name => page.getByRole('button',{name,exact:true}).click();
+  await page.goto(pathToFileURL(file).href);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--cui-primary').trim()), '#b33939');
+  if (process.argv[3]) await page.screenshot({path: process.argv[3]+'.login.png'});
+  await click('เข้าสู่ระบบสาธิต');
+  await page.locator('.ag-row').first().waitFor();
+  await page.locator('#search').fill('ประชุม');
+  await page.getByRole('button',{name:'DEMO-006'}).click();
+  assert.match(await page.locator('dialog').innerText(),/ประชุม/);
+  await click('ปิด');
+  await click('ออกเลขหนังสือ');
+  await page.locator('#subject').fill('   ');
+  await click('ยืนยันออกเลขจำลอง');
+  assert.ok(await page.locator('#subject').isVisible());
+  await page.locator('#subject').fill('ทดสอบการนำเสนอ');
+  await click('ยืนยันออกเลขจำลอง');
+  await page.getByRole('button',{name:'DEMO-007'}).click();
+  assert.match(await page.locator('dialog').innerText(),/ทดสอบการนำเสนอ/);
+  await click('ปิด');
+  await click('ออกจากระบบ');
+  await click('เข้าสู่ระบบสาธิต');
+  await page.getByRole('button',{name:'DEMO-006'}).waitFor();
+  assert.equal(await page.getByText('DEMO-007').count(),0);
+  assert.ok(await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('16px Sarabun') && [...document.images].every(i=>i.naturalWidth>0); }));
+  if (process.argv[3]) await page.screenshot({path: process.argv[3]});
+  assert.deepEqual(failures,[]);
+  console.log('Offline Chrome: login, search, detail, validation, simulated issue, logout/reset, assets, no network passed');
+} finally { await browser.close(); }

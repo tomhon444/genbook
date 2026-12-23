@@ -39,7 +39,7 @@ https://github.com/tomhon444/genbook/issues/1
 ## บันทึกความคืบหน้า
 
 - 11 พฤศจิกายน 2026: สร้างไฟล์ติดตามจาก GitHub; ยังไม่มีหลักฐานปิดงานหรือเกณฑ์รับงานที่ผ่าน
-- ผลตรวจ/หลักฐาน: [รายงาน local](../specs/local-document-details.md); browser/HTTP รวม T04–T06 20/20, compatibility เดิม T05 2/2, MySQL rules 7/7, auth provider 9/9, production isolation 3/3, lint/typecheck/build ผ่าน; QA อิสระตรวจแล้วไม่พบประเด็นค้าง
-- 12 พฤศจิกายน 2026: พัฒนารุ่น local เพิ่มการเผยแพร่ รายละเอียดผู้ขอเลข และการอ่านตามตาราง T02 ใช้ schema เดิม ไม่รัน migration ดู [รายละเอียด](../specs/local-document-details.md)
+- ผลตรวจ/หลักฐาน: [รายงาน local](../archive/document-history.md#local-document-details); browser/HTTP รวม T04–T06 20/20, compatibility เดิม T05 2/2, MySQL rules 7/7, auth provider 9/9, production isolation 3/3, lint/typecheck/build ผ่าน; QA อิสระตรวจแล้วไม่พบประเด็นค้าง
+- 12 พฤศจิกายน 2026: พัฒนารุ่น local เพิ่มการเผยแพร่ รายละเอียดผู้ขอเลข และการอ่านตามตาราง T02 ใช้ schema เดิม ไม่รัน migration ดู [รายละเอียด](../archive/document-history.md#local-document-details)
 - ตรวจพบและแก้ compatibility ของ hash/fingerprint T05 เพื่อให้คำขอเดิมที่ตอบกลับหายยัง retry ได้โดยไม่ออกเลขซ้ำ
 - อุปสรรคปัจจุบัน: ไม่มี blocker รุ่น local; identity จริง/ย้ายข้อมูลและเปิดใช้ยังเป็น T13/T12 การแก้ไขหลังออกเลขอยู่ T09 และ PDF อยู่ T07

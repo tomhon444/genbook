@@ -1,0 +1,38 @@
+'use client';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { CButton } from '@coreui/react';
+import { clock, notifyTabs } from '@/lib/demo';
+
+export function DemoBanner() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    if (!('BroadcastChannel' in window)) return;
+    const channel = new BroadcastChannel('genbook-demo');
+    channel.onmessage = () => window.location.replace('/login');
+    return () => channel.close();
+  }, []);
+  async function reset() {
+    if (busy || !window.confirm('ล้างรายการที่เพิ่ม ไฟล์ PDF ประวัติ และสิทธิ์ที่เปลี่ยน แล้วออกจากทุกบัญชี? ไฟล์ที่ดาวน์โหลดไว้จะไม่ถูกลบ')) return;
+    setBusy(true);
+    setError(false);
+    try {
+      const result = await fetch('/api/auth/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ confirmed: true }) });
+      if (result.ok || result.status === 401) {
+        if (result.ok) notifyTabs();
+        window.location.replace('/login');
+        return;
+      }
+    } catch { /* Allow retry. */ }
+    setBusy(false);
+    setError(true);
+  }
+  return <aside className="bg-white border-bottom d-flex flex-wrap align-items-center gap-2 px-4 py-2 small">
+    <strong className="text-primary">สาธิตออฟไลน์</strong>
+    <span>{clock} · เลขหนังสือทั้งหมดเป็นตัวอย่าง</span>
+    <Link href="/workspace/profile" className="ms-auto" prefetch={false}>ข้อมูลผู้ใช้งาน</Link>
+    <CButton size="sm" color="danger" variant="outline" disabled={busy} onClick={reset}>เริ่มสาธิตใหม่</CButton>
+    {error && <span role="alert" className="text-danger">เริ่มใหม่ไม่ได้ กรุณาลองอีกครั้ง</span>}
+  </aside>;
+}

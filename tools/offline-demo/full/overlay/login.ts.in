@@ -1,0 +1,14 @@
+import { NextResponse } from 'next/server';
+import { demoToken, identityRequest, isSameLocalOrigin, json, SESSION_COOKIE } from '@/lib/auth/server';
+
+export async function POST(request: Request) {
+  if (!isSameLocalOrigin(request)) return json({ error: 'ช่องทางไม่ถูกต้อง' }, 403);
+  const body = await request.json().catch(() => null);
+  if (typeof body?.account !== 'string') return json({ error: 'กรุณาเลือกบัญชี' }, 400);
+  const result = await identityRequest('/login', { account: body.account, token: await demoToken() });
+  if (!result?.ok) return json({ error: 'เข้าสู่ระบบสาธิตไม่สำเร็จ' }, result?.status ?? 503);
+  const { token, expiresAt } = await result.json();
+  const response = NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } });
+  response.cookies.set(SESSION_COOKIE, token, { httpOnly: true, sameSite: 'strict', path: '/', expires: new Date(expiresAt) });
+  return response;
+}

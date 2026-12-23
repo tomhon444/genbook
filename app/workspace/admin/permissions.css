@@ -1,0 +1,46 @@
+.permissions-heading { margin-bottom: 24px; }
+.permissions-heading h1 { margin-bottom: 8px; }
+.permissions-heading p { max-width: 70ch; color: var(--x-ink-soft); }
+.permissions-panel { margin-bottom: 24px; min-width: 0; }
+.permissions-panel .x-grid-head { gap: 16px; flex-wrap: wrap; }
+.permissions-panel h2 { font-size: 1.25rem; margin: 0; }
+.permissions-search { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.permissions-search label { display: grid; gap: 4px; font-size: .9375rem; }
+.permissions-search input { width: min(300px, 100%); }
+.permissions-grid { height: auto; width: 100%; }
+.permissions-series-action { border: 0; background: transparent; color: var(--cui-primary); text-align: left; font-weight: 700; padding: 0; line-height: 1.4; white-space: normal; }
+.permissions-series-action:hover { text-decoration: underline; }
+.permissions-series-action:focus-visible { outline: 2px solid var(--cui-primary); outline-offset: 3px; }
+.permissions-note { margin: 0; padding: 16px 20px; color: var(--x-ink-soft); }
+.permissions-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.permissions-tabs, .permissions-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.permissions-actions { margin-left: auto; }
+.permissions-member-grid { height: clamp(200px, 42vh, 420px); width: 100%; }
+.appointment-roster { height: clamp(320px, 62vh, 640px); }
+.permissions-person { display: flex; align-items: center; gap: 12px; height: 100%; min-width: 0; line-height: 1.55; }
+.permissions-person-photo { flex-shrink: 0; border-radius: 50%; object-fit: cover; }
+.permissions-person-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.permissions-person-name, .permissions-person-department { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.permissions-person-department { font-size: .8125rem; color: var(--x-ink-soft); }
+.appointment-roster .ag-cell { display: flex; align-items: center; }
+.appointment-roster .ag-cell-wrapper, .appointment-roster .ag-cell-value { min-width: 0; width: 100%; }
+.appointment-roster .permissions-person, .appointment-department { height: auto; padding-block: 10px; }
+.appointment-roster .permissions-person-name { font-weight: 600; }
+.appointment-roster .permissions-person-name, .appointment-roster .permissions-person-department, .appointment-department {
+  overflow: visible; overflow-wrap: anywhere; white-space: normal; line-height: 1.5;
+}
+.appointment-department { display: block; color: var(--x-ink-soft); }
+.appointment-roster .appointment-action, .appointment-roster .appointment-action-heading .ag-header-cell-label { justify-content: flex-end; }
+.appointment-action .btn { min-height: 44px; white-space: nowrap; }
+.permissions-modal .modal-title { line-height: 1.55; }
+.permissions-modal .modal-content > form { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.permissions-feedback { padding: 16px 20px; }
+.permissions-footer { gap: 12px; flex-wrap: wrap; }
+.permissions-footer select { width: auto; }
+.manager-staff-results { box-shadow: none; }
+.manager-staff-grid { height: 280px; width: 100%; }
+@media (max-width: 575.98px) {
+  .appointment-roster { height: clamp(280px, 54vh, 520px); }
+  .permissions-search, .permissions-search label, .permissions-search input { width: 100%; }
+  .permissions-footer { align-items: start; }
+}

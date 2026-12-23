@@ -1,0 +1,37 @@
+import 'server-only';
+import { request } from 'node:http';
+
+// A direct socket (no global proxy agent), no URL resolution or redirect handling.
+export async function call(path: string, body: unknown): Promise<Response> {
+  const port = process.env.GENBOOK_DEMO_PORT ?? '';
+  const secret = process.env.GENBOOK_DEMO_SECRET ?? '';
+  const web = process.env.GENBOOK_DEMO_WEB_PORT ?? '';
+  if (![port, web].every(p => /^[1-9]\d{0,4}$/.test(p) && Number(p) <= 65535) || !/^[a-f0-9]{64}$/.test(secret)) {
+    throw new Error('Invalid demo service configuration');
+  }
+  if (!/^(?:\/[a-zA-Z0-9_-]+)+$/.test(path)) throw new Error('Invalid demo operation');
+  const data = JSON.stringify(body);
+  return new Promise((resolve, reject) => {
+    const req = request({
+      hostname: '127.0.0.1', port: Number(port), agent: false, method: 'POST', path,
+      signal: AbortSignal.timeout(30000),
+      headers: { Authorization: `Bearer ${secret}`, Origin: `http://127.0.0.1:${web}`, 'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(data) },
+    }, async res => {
+      try {
+        const status = res.statusCode ?? 500;
+        if (status >= 300 && status < 400) throw new Error('Demo redirect refused');
+        const chunks: Buffer[] = [];
+        for await (const chunk of res) chunks.push(chunk);
+        resolve(new Response(status === 204 || status === 205 ? null : new Uint8Array(Buffer.concat(chunks)), {
+          status, headers: { 'Content-Type': res.headers['content-type'] ?? 'application/octet-stream' },
+        }));
+      } catch (error) {
+        res.destroy();
+        reject(error);
+      }
+    });
+    req.on('error', reject);
+    req.end(data);
+  });
+}

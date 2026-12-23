@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ระบบออกเลขหนังสือ • สาธิตออฟไลน์</title>
+<!-- styles -->
+<style>
+[hidden]{display:none!important} dialog{width:min(92vw,560px);border:0;border-radius:14px;padding:2rem;color:var(--x-ink);overflow-wrap:anywhere}dialog::backdrop{background:#17233966}
+#grid{height:clamp(300px,50vh,550px)}.x-grid-head{flex-wrap:wrap;gap:1rem}#search{max-width:460px}.x-topnav .container-fluid{flex-wrap:wrap}.ag-cell button{padding:0;font-weight:600}#issue{max-width:760px;margin:auto}
+</style>
+</head>
+<body>
+<main id="login" class="x-auth">
+  <div class="x-auth-stage"><div class="container"><div class="row justify-content-center"><div class="col-md-11 col-lg-10 col-xl-9 x-auth-col">
+    <div class="card-group x-auth-card">
+      <section class="card x-auth-form p-4"><div class="card-body text-center d-flex flex-column justify-content-center">
+        <img class="x-auth-mark" src="img/psu-engineer.webp" alt="คณะวิศวกรรมศาสตร์ มหาวิทยาลัยสงขลานครินทร์">
+        <span class="x-auth-accent"></span><h2 class="x-auth-heading">เข้าสู่ระบบ</h2>
+        <p class="x-auth-sub">ทดลองใช้งานด้วยบัญชีตัวอย่าง<br>ไม่ต้องกรอกชื่อผู้ใช้หรือรหัสผ่าน</p>
+        <button id="enter" class="btn x-auth-submit">เข้าสู่ระบบสาธิต</button>
+        <p class="x-auth-notice mt-4 mb-0">ใช้ข้อมูลสมมติเท่านั้น เมื่อออกจากระบบหรือรีเฟรชหน้าเว็บ ข้อมูลจะกลับเป็นชุดเริ่มต้น</p>
+      </div></section>
+      <section class="card x-auth-brand text-white py-5"><div class="card-body text-center d-flex flex-column justify-content-center">
+        <img class="x-auth-logo mx-auto" src="img/logo.svg" width="100" height="100" alt="">
+        <h1 class="x-auth-name">ระบบออกเลขหนังสือ</h1>
+        <p class="x-auth-faculty mb-0">คณะวิศวกรรมศาสตร์ มหาวิทยาลัยสงขลานครินทร์<br>วิทยาเขตหาดใหญ่</p>
+        <hr class="x-auth-rule"><p class="x-auth-support mb-0">โหมดสาธิตออฟไลน์</p>
+      </div></section>
+    </div>
+  </div></div></div></div>
+</main>
+<div hidden id="workspace" class="wrapper d-flex flex-column min-vh-100 x-topnav-shell">
+  <header class="header p-0 x-topnav"><div class="container-fluid px-4 py-2">
+    <span class="x-bar-brand"><img class="x-bar-brand-mark" src="img/logo.svg" alt="">ระบบออกเลขหนังสือ</span>
+    <ul class="header-nav x-topnav-menu"><li class="nav-item"><button id="home" class="nav-link active">หน้าหลัก</button></li><li class="nav-item"><button id="new" class="nav-link">หน้าออกเลขเอกสาร</button></li></ul>
+    <div class="x-account ms-auto"><img class="x-account-photo" src="img/user-placeholder.svg" alt=""><span class="x-account-who"><span class="x-account-name">ผู้ใช้งาน สาธิต</span><span class="x-account-dept">งานสารบรรณ</span></span></div>
+    <button class="btn btn-outline-light btn-sm" id="exit">ออกจากระบบ</button>
+  </div></header>
+  <main class="body container-xxl px-3 px-lg-5">
+    <p class="text-body-secondary"><strong class="text-primary">สาธิตออฟไลน์</strong> &nbsp; ใช้ข้อมูลสมมติเท่านั้น ไม่มีการออกเลขจริง</p>
+    <section id="list">
+      <div class="d-flex align-items-center justify-content-between mb-4"><h1 class="h3 mb-0 fw-bold">เลขหนังสือ</h1><button id="create" class="btn btn-primary">ออกเลขหนังสือ</button></div>
+      <p id="success" role="status" class="alert alert-success" hidden></p>
+      <div class="card x-grid">
+        <div class="x-grid-head"><h2 class="h5 mb-0">ทะเบียนหนังสือ</h2><input id="search" type="search" class="form-control" aria-label="ค้นหาหนังสือ" placeholder="ค้นหาเลขหนังสือ ชื่อเรื่อง หรือหน่วยงาน"></div>
+        <div id="grid"></div>
+        <div class="x-listfoot"><span id="count" aria-live="polite"></span><span>เลือกเลขหนังสือเพื่อดูรายละเอียด</span></div>
+      </div>
+    </section>
+    <form id="issue" hidden class="card p-4 gap-3" autocomplete="off">
+      <h1 class="h4 fw-bold">ออกเลขหนังสือ</h1>
+      <label>ประเภทหนังสือ<select class="form-select mt-2" id="kind"><option>หนังสือภายใน</option><option>หนังสือภายนอก</option></select></label>
+      <label>เรื่อง<input class="form-control mt-2" id="subject" required pattern=".*\S.*" maxlength="180" placeholder="ระบุชื่อเรื่องสมมติ"></label>
+      <label>เรียน<input class="form-control mt-2" id="recipient" maxlength="100" value="หัวหน้าหน่วยงานตัวอย่าง"></label>
+      <div class="d-flex justify-content-end gap-2"><button type="button" class="btn btn-outline-secondary" id="cancel">ยกเลิก</button><button class="btn btn-primary">ยืนยันออกเลขจำลอง</button></div>
+    </form>
+  </main>
+</div>
+<dialog aria-labelledby="number"><p class="text-primary fw-semibold">รายละเอียดหนังสือจำลอง</p><h2 id="number" class="h4"></h2><p id="meta" class="text-body-secondary"></p><hr><p id="title" class="fw-semibold"></p><p id="to"></p><div class="text-end"><button id="close" class="btn btn-primary">ปิด</button></div></dialog>
+<!-- scripts -->
+</body></html>

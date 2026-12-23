@@ -1,5 +1,7 @@
 # หน้าทำงานตามรูปแบบระบบเดิม
 
+> สถานะ: **Active field-order reference / Historical publication and shell** — คงลำดับฟอร์มตามเดิม ส่วน publication ใช้ [สิทธิ์อ่านปัจจุบัน](document-read-permissions.md) แทน สีและ shell ใช้ Red Wyvern UI Kit ตาม AGENTS
+
 ข้อสรุปที่ผู้ใช้ยืนยันวันที่ 17 พฤศจิกายน 2569
 
 - เมนูอยู่ด้านบน มีเพียง **หน้าหลัก** (`/workspace`) และ **หน้าออกเลขเอกสาร** (`/workspace/issuance`)

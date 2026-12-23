@@ -45,6 +45,6 @@ https://github.com/tomhon444/genbook/issues/1
 - 12 พฤศจิกายน 2026: ผู้ใช้ยืนยันให้เดินหน้าด้วยบัญชีจำลองและแยกบัญชีจริงเป็นงานก่อนเปิดใช้ จึงพร้อมเริ่มรุ่น local ตามกฎ T02 ที่ยืนยันแล้ว ไม่อ้างว่า T02 AC1 ผ่านหรือ T04 implementation เสร็จ
 - อุปสรรคปัจจุบัน: ไม่มี blocker ต่อการเริ่มรุ่น local; production readiness ยังรอ [T13](./13-faculty-identity-release-gate.md)
 
-- 12 พฤศจิกายน 2026 (implementation): เข้าสู่ระบบ/พื้นที่ส่วนตัว/ออกจากระบบด้วย CoreUI และ server-only identity adapter; ตัวจำลองแยก process loopback ใช้บัญชีสังเคราะห์สุ่ม ไม่ติดต่อฐานเดิมหรือคณะ ดู [คู่มือและหลักฐาน](../specs/local-sign-in.md)
+- 12 พฤศจิกายน 2026 (implementation): เข้าสู่ระบบ/พื้นที่ส่วนตัว/ออกจากระบบด้วย CoreUI และ server-only identity adapter; ตัวจำลองแยก process loopback ใช้บัญชีสังเคราะห์สุ่ม ไม่ติดต่อฐานเดิมหรือคณะ ดู [คู่มือและหลักฐาน](../archive/runtime-history.md#local-sign-in)
 - ตรวจรับ local: provider 9/9, browser/HTTP 6/6, production isolation 3/3 ผ่าน; typecheck/build ผ่าน; lint exit 0 มี warnings เดิมใน .agents/skills 96 รายการ scoped lint ของงานสะอาด
 - QA อิสระผ่าน ไม่พบ Critical/High/Medium ที่ต้องแก้ในขอบเขต local ตรวจภาพ desktop/mobile แล้ว; production readiness และบัญชีจริงยังรอ T13 ค่า TTL 30 นาทีเป็น local default และ status เป็น startup snapshot

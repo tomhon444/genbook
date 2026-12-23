@@ -1,0 +1,39 @@
+import 'server-only';
+import { cookies, headers } from 'next/headers';
+import { call } from '@/lib/transport';
+
+export const SESSION_COOKIE = 'genbook_demo_session';
+export type Identity = { staffId: string; displayName: string; departmentId: string; departmentName: string; uniStaffId?: string | null };
+export type Session = { identity: Identity; expiresAt: number; generation: string };
+
+function local(h: Headers, requireOrigin: boolean) {
+  const port = process.env.GENBOOK_DEMO_WEB_PORT ?? '';
+  const host = `127.0.0.1:${port}`;
+  const origin = h.get('origin');
+  return /^[1-9]\d{0,4}$/.test(port) && Number(port) <= 65535 && h.get('host') === host
+    && ((!requireOrigin && origin === null) || origin === `http://${host}`)
+    && !['cross-site', 'same-site'].includes(h.get('sec-fetch-site') ?? '');
+}
+export function isSameLocalOrigin(request: Request) { return local(request.headers, true); }
+export function isIdentityEnabled() { return Boolean(process.env.GENBOOK_DEMO_WEB_PORT); }
+export function isSessionCookieSecure() { return false; }
+export async function identityRequest(path: string, body: Record<string, unknown>) {
+  if (!['/session', '/login', '/reset', '/logout'].includes(path)) return null;
+  try { return await call(path, body); } catch { return null; }
+}
+export async function demoToken() {
+  if (!local(await headers(), false)) return undefined;
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  return token && /^[a-f0-9]{64}$/.test(token) ? token : undefined;
+}
+export async function getSession(): Promise<Session | null> {
+  const token = await demoToken();
+  if (!token) return null;
+  const result = await identityRequest('/session', { token });
+  if (!result?.ok) return null;
+  const session: Session = await result.json();
+  return session.expiresAt > Date.now() ? session : null;
+}
+export function json(body: unknown, status = 200) {
+  return Response.json(body, { status, headers: { 'Cache-Control': 'no-store', Vary: 'Cookie' } });
+}

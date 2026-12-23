@@ -1,0 +1,13 @@
+import { NextResponse } from 'next/server';
+import { demoToken, identityRequest, isSameLocalOrigin, json, SESSION_COOKIE } from '@/lib/auth/server';
+
+export async function POST(request: Request) {
+  if (!isSameLocalOrigin(request)) return json({ error: 'ช่องทางไม่ถูกต้อง' }, 403);
+  const body = await request.json().catch(() => null);
+  if (body?.confirmed !== true) return json({ error: 'กรุณายืนยันการเริ่มใหม่' }, 400);
+  const result = await identityRequest('/reset', { token: await demoToken(), confirmed: true });
+  if (!result?.ok) return json({ error: 'เริ่มสาธิตใหม่ไม่สำเร็จ' }, result?.status ?? 503);
+  const response = NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } });
+  response.cookies.delete(SESSION_COOKIE);
+  return response;
+}

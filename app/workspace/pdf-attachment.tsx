@@ -4,11 +4,23 @@ import { useState, type FormEvent } from 'react';
 import { CButton, CForm, CFormInput, CFormLabel } from '@coreui/react';
 import { PopupAlert } from '@/app/components/popup-alert';
 import { PdfDownload } from './pdf-download';
+import { declareNoAttachment } from '@/lib/genbookno/no-attachment';
 
-export function PdfAttachment({ id, version, owner, hasPdf, onSaved }: { id: string; version: number; owner: boolean; hasPdf: boolean; onSaved: () => Promise<void> }) {
+export function PdfAttachment({ id, version, owner, hasPdf, canDeclareNoPdf = false, onSaved }: { id: string; version: number; owner: boolean; hasPdf: boolean; canDeclareNoPdf?: boolean; onSaved: () => Promise<void> }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  async function noAttachment() {
+    if (busy) return;
+    setBusy(true); setError(''); setNotice('');
+    try {
+      await declareNoAttachment(id, version);
+      setNotice('บันทึกว่าไม่มีไฟล์แนบแล้ว สามารถขอเลขถัดไปได้หากไม่มีรายการอื่นค้าง');
+      try { await onSaved(); }
+      catch { setNotice('บันทึกว่าไม่มีไฟล์แนบแล้ว แต่โหลดรายการไม่สำเร็จ กรุณาเปิดรายการอีกครั้ง'); }
+    } catch (err) { setError(err instanceof Error ? err.message : 'ยังยืนยันผลไม่ได้ กรุณาเปิดรายการอีกครั้ง'); }
+    finally { setBusy(false); }
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
@@ -35,7 +47,11 @@ export function PdfAttachment({ id, version, owner, hasPdf, onSaved }: { id: str
       <CFormLabel htmlFor="attachment-pdf">แนบ PDF</CFormLabel>
       <CFormInput id="attachment-pdf" name="pdf" type="file" accept="application/pdf,.pdf" required disabled={busy} aria-describedby="pdf-help" />
       <p id="pdf-help">ไม่เกิน 2 MiB · ไม่รับไฟล์เสียหรือเข้ารหัส {hasPdf ? 'ไฟล์ใหม่จะใช้แทนไฟล์ปัจจุบันเมื่อบันทึกสำเร็จ' : ''}</p>
-      <CButton type="submit" color="primary" disabled={busy}>{busy ? 'กำลังแนบ PDF…' : 'บันทึก PDF'}</CButton>
+      <div className="d-flex flex-wrap gap-2">
+        <CButton type="submit" color="primary" disabled={busy}>{busy ? 'กำลังดำเนินการ…' : 'บันทึก PDF'}</CButton>
+        {canDeclareNoPdf && !hasPdf && <CButton type="button" color="secondary" variant="outline" disabled={busy} onClick={noAttachment}>ไม่มีไฟล์แนบ</CButton>}
+      </div>
+      {canDeclareNoPdf && !hasPdf && <p className="mt-2 text-body-secondary">หากหนังสือนี้ไม่มีไฟล์ ให้เลือก “ไม่มีไฟล์แนบ” เพื่อบันทึกสถานะและขอเลขครั้งถัดไปได้</p>}
     </CForm>}
     {error && <PopupAlert color="danger" role="alert" onClose={() => setError('')}>{error} <CButton type="button" color="link" onClick={async () => { setError(''); try { await onSaved(); } catch { setError('โหลดรายการไม่สำเร็จ กรุณาลองอีกครั้ง'); } }}>เปิดรายการอีกครั้ง</CButton></PopupAlert>}
     {notice && <PopupAlert color="success" role="status" onClose={() => setNotice('')}>{notice}</PopupAlert>}
